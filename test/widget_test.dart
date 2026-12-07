@@ -1,17 +1,21 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility that Flutter provides. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:testing_nurse/main.dart';
+import 'package:testing_nurse/backend/supabase/database/tables/questionnaire.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp());
+  test('synthetic quiz row maps four options and answer', () {
+    final row = QuestionnaireRow({
+      'uuid': 'demo',
+      'number': 1,
+      'question': '1 + 1?',
+      'aa': '2', 'bb': '1', 'cc': '3', 'dd': '4',
+      'answer': 1,
+    });
+    expect(row.number, 1);
+    expect(row.answer, 1);
+    expect(row.aa, '2');
+    expect(row.dd, '4');
+  });
+  test('question row permits missing optional answer', () {
+    expect(QuestionnaireRow({'uuid': 'demo'}).answer, isNull);
   });
 }

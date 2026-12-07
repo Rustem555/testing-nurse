@@ -2,9 +2,8 @@ import 'package:supabase_flutter/supabase_flutter.dart' hide Provider;
 
 export 'database/database.dart';
 
-String _kSupabaseUrl = 'https://qorcfqvlruqfkwssbwou.supabase.co';
-String _kSupabaseAnonKey =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFvcmNmcXZscnVxZmt3c3Nid291Iiwicm9sZSI6ImFub24iLCJpYXQiOjE2OTczMDIwNzIsImV4cCI6MjAxMjg3ODA3Mn0.D1rASczvADs_Z5EjOJiI2pXlCajYlDiV39oqR1rIvMo';
+const _kSupabaseUrl = String.fromEnvironment('SUPABASE_URL');
+const _kSupabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
 class SupaFlow {
   SupaFlow._();
@@ -15,7 +14,11 @@ class SupaFlow {
   final _supabase = Supabase.instance.client;
   static SupabaseClient get client => instance._supabase;
 
-  static Future initialize() => Supabase.initialize(
+  static Future initialize() {
+    if (_kSupabaseUrl.isEmpty || _kSupabaseAnonKey.isEmpty) {
+      throw StateError('Set SUPABASE_URL and SUPABASE_ANON_KEY using dart-defines.');
+    }
+    return Supabase.initialize(
         url: _kSupabaseUrl,
         headers: {
           'X-Client-Info': 'flutterflow',
@@ -25,4 +28,5 @@ class SupaFlow {
         authOptions:
             FlutterAuthClientOptions(authFlowType: AuthFlowType.implicit),
       );
+  }
 }

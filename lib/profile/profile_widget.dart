@@ -194,7 +194,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                 ),
                               ],
                             ),
-                            if (containerGlobalRow!.condition && loggedIn)
+                            if (false && loggedIn)
                               Row(
                                 mainAxisSize: MainAxisSize.max,
                                 mainAxisAlignment:
@@ -462,7 +462,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                   ),
                                 ),
                               ),
-                            if (containerGlobalRow.condition && loggedIn)
+                            if (false && loggedIn)
                               Align(
                                 alignment: AlignmentDirectional(0.0, 0.0),
                                 child: Padding(

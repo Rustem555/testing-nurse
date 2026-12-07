@@ -67,12 +67,7 @@ class _ResultBravoWidgetState extends State<ResultBravoWidget> {
                           EdgeInsetsDirectional.fromSTEB(0.0, 30.0, 0.0, 0.0),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(18.0),
-                        child: Image.asset(
-                          'assets/images/1684794528_polinka-top-p-radostnii-kotik-kartinki-vkontakte-5.jpg',
-                          width: 300.0,
-                          height: 200.0,
-                          fit: BoxFit.cover,
-                        ),
+                        child: Icon(Icons.school, size: 96),
                       ),
                     ),
                   ),
@@ -139,43 +134,7 @@ class _ResultBravoWidgetState extends State<ResultBravoWidget> {
                         EdgeInsetsDirectional.fromSTEB(0.0, 50.0, 0.0, 30.0),
                     child: FFButtonWidget(
                       onPressed: () async {
-                        if (loggedIn) {
-                          if ((FFAppState().status == 0) ||
-                              (FFAppState().status == 1) ||
-                              (FFAppState().status == 3)) {
-                            FFAppState().quantityOfFreeTests =
-                                FFAppState().quantityOfFreeTests + 1;
-                            safeSetState(() {});
-                            if (FFAppState().quantityOfFreeTests >=
-                                FFAppState().numberOfFreeTests) {
-                              await UsersTable().update(
-                                data: {
-                                  'status': 0,
-                                },
-                                matchingRows: (rows) => rows.eqOrNull(
-                                  'id',
-                                  currentUserUid,
-                                ),
-                              );
-                              FFAppState().status = 0;
-                              safeSetState(() {});
-                            }
-                          }
-                          if (FFAppState().terminationOfAccess! <=
-                              getCurrentTimestamp) {
-                            FFAppState().status = 3;
-                            safeSetState(() {});
-                            await UsersTable().update(
-                              data: {
-                                'status': 3,
-                              },
-                              matchingRows: (rows) => rows.eqOrNull(
-                                'id',
-                                currentUserUid,
-                              ),
-                            );
-                          }
-                        }
+
 
                         context.pushNamed(ProfileWidget.routeName);
                       },

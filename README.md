@@ -1,80 +1,15 @@
-# 🏥 Testing Nurse — Тестирование медицинских сестёр
+# Testing Nurse — educational quiz application
 
-Мобильное приложение для прохождения квалификационных тестов медицинскими сёстрами. Поддерживает несколько тематических курсов, демо-режим, оплату доступа и админ-панель.
+Testing Nurse is a free mobile application for professional nursing practice, maintained by Rustem Akhmerov since 2023. This preparation branch aims to provide a reusable Flutter/Dart/FlutterFlow quiz application with a separately deployed Supabase backend.
 
-**Опубликовано в сторах:**
+[Google Play](https://play.google.com/store/apps/details?id=com.mycompany.testingnurse1) · [App Store](https://apps.apple.com/ru/app/testingnurse/id6472431164) · [Русский](README.ru.md)
 
-[![Google Play](https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=com.mycompany.testingnurse1)
-[![App Store](https://img.shields.io/badge/App_Store-0D96F6?style=for-the-badge&logo=app-store&logoColor=white)](https://apps.apple.com/ru/app/testingnurse/id6472431164)
+Owner-reported distribution: 1,000+ Google Play downloads, 332 App Store downloads including repeats; Google Play rating 3.7 from 10 reviews. These are app-store metrics, not unique users or adoption of the open-source repository.
 
-## Возможности
+## Development preview
+The preparation branch is not a verified release. Use a fresh Supabase project, never the production backend. See [setup](docs/SETUP.md), [architecture](docs/ARCHITECTURE.md), [contributing](CONTRIBUTING.md) and [security](SECURITY.md).
 
-- **Регистрация и авторизация** — email/пароль через Supabase Auth, восстановление пароля
-- **Выбор темы теста** — несколько тематических курсов с настраиваемым количеством вопросов
-- **Демо-режим** — бесплатный пробный тест перед оплатой
-- **Тестирование** — вопросы с 4 вариантами ответов, подсчёт результатов
-- **Оплата доступа** — интеграция с ЮKassa для покупки курсов
-- **Промокоды** — активация доступа по промокоду
-- **Профиль** — смена пароля, удаление аккаунта
-- **Админ-панель** — управление тестами, пользователями и настройками
-- **Онбординг** — приветственные экраны для новых пользователей
+The synthetic arithmetic data demonstrates the quiz model without distributing medical questions or real user records. Other uses include language practice, workplace training and vocational assessment. The app is not a clinical decision tool or certification authority.
 
-## Архитектура
-
-```
-lib/
-├── auth/                  # Авторизация (Supabase Auth)
-├── backend/
-│   ├── api_requests/      # API вызовы (ЮKassa, Edge Functions)
-│   └── supabase/          # Таблицы БД: users, questionnaire, subject, orders
-├── custom_code/
-│   └── actions/           # Кастомные действия
-├── admin_panel/           # Админ-панель
-├── home_page/             # Главная — выбор темы теста
-├── course_selection/      # Выбор курса и оплата
-├── question/              # Экран вопроса с вариантами ответов
-├── results/               # Результаты тестирования
-├── profile/               # Профиль пользователя
-├── registration/          # Регистрация, вход, восстановление пароля
-└── flutter_flow/          # Утилиты, тема, навигация
-```
-
-## Стек технологий
-
-- **Flutter** — кроссплатформенный UI
-- **FlutterFlow** — визуальное построение UI и навигации
-- **Supabase** — база данных (PostgreSQL), авторизация, Edge Functions
-- **ЮKassa** — приём платежей за доступ к курсам
-
-## База данных
-
-| Таблица | Описание |
-|---------|----------|
-| `users` | Пользователи: email, статус оплаты, срок доступа |
-| `subject` | Темы тестов с количеством вопросов |
-| `questionnaire` | Вопросы: текст, 4 варианта, правильный ответ |
-| `orders` | Заказы на оплату курсов |
-| `global` | Глобальные настройки приложения |
-
-## Custom Actions
-
-| Файл | Описание |
-|------|----------|
-| `supabase_get_user.dart` | Получение данных текущего пользователя |
-| `update_supabase_password.dart` | Смена пароля через Supabase Auth |
-
-## Серверная часть (Supabase)
-
-- **Edge Functions** — удаление аккаунта пользователя (`delete-user`)
-- **Auth** — регистрация, вход, смена пароля
-
-## Запуск
-
-```bash
-flutter pub get
-flutter run
-```
-
-Требуется настроить:
-- Supabase URL и Anon Key в `lib/backend/supabase/supabase.dart`
-- Ключ ЮKassa в `lib/backend/api_requests/api_calls.dart`
+## Licensing
+MIT applies to the copyright holder's original code and documentation. Third-party packages, generated code and assets retain their respective rights. See [third-party review](docs/THIRD_PARTY.md). Do not redistribute unverified assets.

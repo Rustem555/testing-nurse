@@ -284,53 +284,6 @@ class _ConfirmCourseChoiceWidgetState extends State<ConfirmCourseChoiceWidget> {
                                                     0.0, 0.0, 3.0, 0.0),
                                             child: FFButtonWidget(
                                               onPressed: () async {
-                                                FFAppState().currentOrderN =
-                                                    containerGlobalRow!
-                                                        .orderNumber;
-                                                FFAppState().numberOfFreeTests =
-                                                    containerGlobalRow
-                                                        .numberOfFreeTests!;
-                                                FFAppState().status = 1;
-                                                FFAppState()
-                                                    .quantityOfFreeTests = 0;
-                                                FFAppState()
-                                                        .terminationOfAccess =
-                                                    functions.data(
-                                                        getCurrentTimestamp,
-                                                        containerGlobalRow
-                                                            .durationOfAccess!);
-                                                FFAppState().durationOfAccess =
-                                                    containerGlobalRow
-                                                        .durationOfAccess!;
-                                                safeSetState(() {});
-                                                await GlobalTable().update(
-                                                  data: {
-                                                    'orderNumber':
-                                                        functions.nextNumber(
-                                                            containerGlobalRow
-                                                                .orderNumber),
-                                                  },
-                                                  matchingRows: (rows) =>
-                                                      rows.eqOrNull(
-                                                    'id',
-                                                    '0b2025e2-d000-4c70-95cb-793d6e5dc157',
-                                                  ),
-                                                );
-                                                await UsersTable().update(
-                                                  data: {
-                                                    'terminationOfAccess': supaSerialize<
-                                                            DateTime>(
-                                                        functions.data(
-                                                            getCurrentTimestamp,
-                                                            containerGlobalRow
-                                                                .durationOfAccess!)),
-                                                  },
-                                                  matchingRows: (rows) =>
-                                                      rows.eqOrNull(
-                                                    'id',
-                                                    currentUserUid,
-                                                  ),
-                                                );
                                                 FFAppState().nnn1 = 0;
                                                 safeSetState(() {});
                                                 FFAppState().questionnaire = [];

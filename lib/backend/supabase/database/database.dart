@@ -11,4 +11,3 @@ export 'tables/questionnaire.dart';
 export 'tables/questionnaire2.dart';
 export 'tables/users.dart';
 export 'tables/global.dart';
-export 'tables/orders.dart';

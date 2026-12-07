@@ -262,8 +262,6 @@ dynamic deserializeParam<T>(
             return UsersRow(data);
           case GlobalRow:
             return GlobalRow(data);
-          case OrdersRow:
-            return OrdersRow(data);
           default:
             return null;
         }

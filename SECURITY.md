@@ -1,0 +1,2 @@
+# Security
+Report suspected vulnerabilities privately using GitHub's private vulnerability reporting if enabled, or contact the maintainer privately through their GitHub profile. Do not include credentials or personal data in public issues. Use a separate backend and public client key only. Verify row-level security and account isolation before deployment. Historical commits contain an original backend public anon credential; the maintainer should review access policies and rotate credentials if necessary. Do not connect to that backend.

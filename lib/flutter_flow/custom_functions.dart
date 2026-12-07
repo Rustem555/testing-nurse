@@ -25,34 +25,6 @@ int? nextNumber(int? number) {
   return nextNumber;
 }
 
-String? createHTML(String confirmationToken) {
-  String html = '''
-    <html>
-      <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-        <title>Прием платежа с помощью виджета ЮKassa</title>
-        <script src="https://yookassa.ru/checkout-widget/v1/checkout-widget.js"></script>
-      </head>
-      <body>
-        <div id="payment-form"></div>
-        <script>
-          //Инициализация виджета. Все параметры обязательные.
-          const checkout = new window.YooMoneyCheckoutWidget({
-            confirmation_token: '$confirmationToken', //Токен, который перед проведением оплаты нужно получить от ЮKassa
-            //return_url: 'https://google.com', //Ссылка на страницу завершения оплаты, это может быть любая ваша страница
-            error_callback: function(error) {
-              console.log(error)
-            }
-          });
-          //Отображение платежной формы в контейнере
-          checkout.render('payment-form');
-        </script>
-      </body>
-    </html> 
-  ''';
-  return html;
-}
-
 String jsonpathtostring(String? json) {
   return json.toString();
 }

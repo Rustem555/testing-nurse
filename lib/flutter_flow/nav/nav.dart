@@ -181,6 +181,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: AdminPanelWidget.routeName,
           path: AdminPanelWidget.routePath,
+          requireAuth: true,
           builder: (context, params) => AdminPanelWidget(),
         ),
         FFRoute(
@@ -373,10 +374,7 @@ class FFRoute {
           final child = appStateNotifier.loading
               ? Container(
                   color: Colors.transparent,
-                  child: Image.asset(
-                    'assets/images/1636436273_4-koshka-top-p-kotik-doktor-6.jpg',
-                    fit: BoxFit.contain,
-                  ),
+                  child: Icon(Icons.school, size: 96),
                 )
               : page;
 

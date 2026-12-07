@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '/backend/supabase/supabase.dart';
 
 import 'package:flutter/foundation.dart';
 
@@ -13,7 +14,7 @@ const _kPrivateApiFunctionName = 'ffPrivateApiCall';
 
 class SupabaseEdgeFunctionsGroup {
   static String getBaseUrl() =>
-      'https://qorcfqvlruqfkwssbwou.supabase.co/functions/v1/';
+      '${const String.fromEnvironment('SUPABASE_URL')}/functions/v1/';
   static Map<String, String> headers = {};
   static DeleteUserCall deleteUserCall = DeleteUserCall();
 }
@@ -44,101 +45,6 @@ class DeleteUserCall {
 }
 
 /// End Supabase Edge Functions Group Code
-
-/// Start UKASSA Group Code
-
-class UkassaGroup {
-  static String getBaseUrl() => 'https://api.yookassa.ru/v3';
-  static Map<String, String> headers = {
-    'Authorization':
-        'Basic {{UKASSA_API_KEY}}',
-  };
-  static CreatePayCall createPayCall = CreatePayCall();
-  static CheckPayCall checkPayCall = CheckPayCall();
-}
-
-class CreatePayCall {
-  Future<ApiCallResponse> call({
-    double? amount,
-    String? orderId = '',
-  }) async {
-    final baseUrl = UkassaGroup.getBaseUrl();
-
-    final ffApiRequestBody = '''
-{
-  "amount": {
-    "value": ${amount},
-    "currency": "RUB"
-  },
-  "confirmation": {
-    "type": "redirect",
-    "return_url": "https://your-site.com/return-url"
-  },
-  "capture": true,
-  "description": "${orderId}"
-}''';
-    return ApiManager.instance.makeApiCall(
-      callName: 'createPay',
-      apiUrl: '${baseUrl}/payments',
-      callType: ApiCallType.POST,
-      headers: {
-        'Authorization':
-            'Basic {{UKASSA_API_KEY}}',
-        'Idempotence-Key': '${orderId}',
-      },
-      params: {},
-      body: ffApiRequestBody,
-      bodyType: BodyType.JSON,
-      returnBody: true,
-      encodeBodyUtf8: false,
-      decodeUtf8: false,
-      cache: false,
-      isStreamingApi: false,
-      alwaysAllowBody: false,
-    );
-  }
-
-  String? apiID(dynamic response) => castToType<String>(getJsonField(
-        response,
-        r'''$.id''',
-      ));
-  bool? paidQ(dynamic response) => castToType<bool>(getJsonField(
-        response,
-        r'''$.paid''',
-      ));
-}
-
-class CheckPayCall {
-  Future<ApiCallResponse> call({
-    String? paymentId = '',
-  }) async {
-    final baseUrl = UkassaGroup.getBaseUrl();
-
-    return ApiManager.instance.makeApiCall(
-      callName: 'checkPay',
-      apiUrl: '${baseUrl}/payments/${paymentId}',
-      callType: ApiCallType.GET,
-      headers: {
-        'Authorization':
-            'Basic {{UKASSA_API_KEY}}',
-      },
-      params: {},
-      returnBody: true,
-      encodeBodyUtf8: false,
-      decodeUtf8: false,
-      cache: false,
-      isStreamingApi: false,
-      alwaysAllowBody: false,
-    );
-  }
-
-  bool? paidOrNot(dynamic response) => castToType<bool>(getJsonField(
-        response,
-        r'''$.paid''',
-      ));
-}
-
-/// End UKASSA Group Code
 
 class ApiPagingParams {
   int nextPageNumber = 0;

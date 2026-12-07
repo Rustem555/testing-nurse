@@ -37,21 +37,7 @@ class FFAppState extends ChangeNotifier {
           _errorQuantity;
     });
     _safeInit(() {
-      _UkassaID = prefs.getString('ff_UkassaID') ?? _UkassaID;
-    });
-    _safeInit(() {
       _courseNumber = prefs.getInt('ff_courseNumber') ?? _courseNumber;
-    });
-    _safeInit(() {
-      if (prefs.containsKey('ff_ikassaSupa')) {
-        try {
-          final serializedData = prefs.getString('ff_ikassaSupa') ?? '{}';
-          _ikassaSupa =
-              UkassaSupaStruct.fromSerializableMap(jsonDecode(serializedData));
-        } catch (e) {
-          print("Can't decode persisted data type. Error: $e.");
-        }
-      }
     });
     _safeInit(() {
       if (prefs.containsKey('ff_Userdata')) {
@@ -190,48 +176,11 @@ class FFAppState extends ChangeNotifier {
     _errorBool = value;
   }
 
-  String _UkassaID = '';
-  String get UkassaID => _UkassaID;
-  set UkassaID(String value) {
-    _UkassaID = value;
-    prefs.setString('ff_UkassaID', value);
-  }
-
-  int _currentOrderN = 0;
-  int get currentOrderN => _currentOrderN;
-  set currentOrderN(int value) {
-    _currentOrderN = value;
-  }
-
-  String _returnUrl = '';
-  String get returnUrl => _returnUrl;
-  set returnUrl(String value) {
-    _returnUrl = value;
-  }
-
   int _courseNumber = 0;
   int get courseNumber => _courseNumber;
   set courseNumber(int value) {
     _courseNumber = value;
     prefs.setInt('ff_courseNumber', value);
-  }
-
-  String _orderRef = '';
-  String get orderRef => _orderRef;
-  set orderRef(String value) {
-    _orderRef = value;
-  }
-
-  UkassaSupaStruct _ikassaSupa = UkassaSupaStruct();
-  UkassaSupaStruct get ikassaSupa => _ikassaSupa;
-  set ikassaSupa(UkassaSupaStruct value) {
-    _ikassaSupa = value;
-    prefs.setString('ff_ikassaSupa', value.serialize());
-  }
-
-  void updateIkassaSupaStruct(Function(UkassaSupaStruct) updateFn) {
-    updateFn(_ikassaSupa);
-    prefs.setString('ff_ikassaSupa', _ikassaSupa.serialize());
   }
 
   UserDataStruct _Userdata = UserDataStruct();
