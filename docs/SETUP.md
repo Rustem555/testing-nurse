@@ -7,3 +7,5 @@
 6. Run `flutter analyze`, `flutter test`, and `flutter build web` with the same defines.
 
 The migration is a first-pass schema inferred from client models, not a production export. Deploy the included authenticated delete-user Edge Function to the isolated project using `supabase functions deploy delete-user --project-ref YOUR-DEMO-PROJECT-REF`. The function verifies the caller token and deletes only that account. Verify it with disposable accounts before use. Set administrator role only in server-controlled auth app metadata. Never expose service-role credentials to clients. Do not deploy to real users until setup, authorization and deletion are verified.
+
+CI also checks the migration and anonymous/authenticated profile isolation on disposable PostgreSQL. This emulates Auth claims; it is not an end-to-end Supabase Auth or Edge Function test.

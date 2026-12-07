@@ -15,6 +15,23 @@ jobs:
         with:
           flutter-version: '3.35.7'
       - run: flutter pub get
+      - run: python3 tools/dependency_licenses.py
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter test
       - run: flutter build web --dart-define=SUPABASE_URL=https://example.invalid --dart-define=SUPABASE_ANON_KEY=demo-placeholder
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable-test-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: disposable-test-only
+    steps:
+      - uses: actions/checkout@v4
+      - run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f supabase/tests/bootstrap.sql -f supabase/migrations/001_demo.sql -f supabase/tests/access.sql
