@@ -2,12 +2,10 @@
 create table public.users (
  id uuid primary key references auth.users(id) on delete cascade,
  created_at timestamptz not null default now(), email text not null,
- display_name text not null, status integer default 1, paid integer default 0,
- "terminationOfAccess" timestamptz, "numberOfQuestions" integer
+ display_name text not null, "numberOfQuestions" integer
 );
 create table public.global (
- id uuid primary key default gen_random_uuid(), condition boolean not null default false, "orderNumber" integer not null default 0, price double precision not null default 0, promokod text, "countPromo" integer, "numberOfFreeTests" integer, "durationOfAccess" integer,
- "adminEmail" text
+ id uuid primary key default gen_random_uuid(), condition boolean not null default false
 );
 create table public.subject (
  id uuid primary key default gen_random_uuid(), "nameSubject" text,

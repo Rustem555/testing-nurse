@@ -48,20 +48,9 @@ class _AdminPanelWidgetState extends State<AdminPanelWidget> {
   Widget build(BuildContext context) {
     context.watch<FFAppState>();
 
-    return FutureBuilder<List<GlobalRow>>(
-      future: GlobalTable().querySingleRow(queryFn: (q) => q),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData || !loggedIn ||
-            snapshot.data!.isEmpty ||
-            snapshot.data!.first.adminEmail != currentUserEmail) {
-          return const Scaffold(body: Center(child: Text('Access restricted')));
-        }
-        return _buildAdmin(context);
-      },
-    );
-  }
-
-  Widget _buildAdmin(BuildContext context) {
+    if (!isDemoAdmin) {
+      return const Scaffold(body: Center(child: Text('Access restricted')));
+    }
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();

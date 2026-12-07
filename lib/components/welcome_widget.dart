@@ -116,14 +116,6 @@ class _WelcomeWidgetState extends State<WelcomeWidget> {
                         EdgeInsetsDirectional.fromSTEB(0.0, 24.0, 0.0, 0.0),
                     child: FFButtonWidget(
                       onPressed: () async {
-                        FFAppState().status = valueOrDefault<int>(
-                          containerUsersRow?.status,
-                          0,
-                        );
-                        FFAppState().terminationOfAccess =
-                            containerUsersRow?.terminationOfAccess;
-                        safeSetState(() {});
-
                         context.pushNamed(HomePageWidget.routeName);
                       },
                       text: 'Начинаем',

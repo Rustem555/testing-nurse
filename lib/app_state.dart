@@ -51,27 +51,6 @@ class FFAppState extends ChangeNotifier {
       }
     });
     _safeInit(() {
-      _numberOfFreeTests =
-          prefs.getInt('ff_numberOfFreeTests') ?? _numberOfFreeTests;
-    });
-    _safeInit(() {
-      _status = prefs.getInt('ff_status') ?? _status;
-    });
-    _safeInit(() {
-      _quantityOfFreeTests =
-          prefs.getInt('ff_quantityOfFreeTests') ?? _quantityOfFreeTests;
-    });
-    _safeInit(() {
-      _terminationOfAccess = prefs.containsKey('ff_terminationOfAccess')
-          ? DateTime.fromMillisecondsSinceEpoch(
-              prefs.getInt('ff_terminationOfAccess')!)
-          : _terminationOfAccess;
-    });
-    _safeInit(() {
-      _durationOfAccess =
-          prefs.getInt('ff_durationOfAccess') ?? _durationOfAccess;
-    });
-    _safeInit(() {
       _questionnaire = prefs
               .getStringList('ff_questionnaire')
               ?.map((x) {
@@ -207,43 +186,6 @@ class FFAppState extends ChangeNotifier {
     _admin = value;
   }
 
-  int _numberOfFreeTests = 0;
-  int get numberOfFreeTests => _numberOfFreeTests;
-  set numberOfFreeTests(int value) {
-    _numberOfFreeTests = value;
-    prefs.setInt('ff_numberOfFreeTests', value);
-  }
-
-  int _status = 0;
-  int get status => _status;
-  set status(int value) {
-    _status = value;
-    prefs.setInt('ff_status', value);
-  }
-
-  int _quantityOfFreeTests = 0;
-  int get quantityOfFreeTests => _quantityOfFreeTests;
-  set quantityOfFreeTests(int value) {
-    _quantityOfFreeTests = value;
-    prefs.setInt('ff_quantityOfFreeTests', value);
-  }
-
-  DateTime? _terminationOfAccess;
-  DateTime? get terminationOfAccess => _terminationOfAccess;
-  set terminationOfAccess(DateTime? value) {
-    _terminationOfAccess = value;
-    value != null
-        ? prefs.setInt('ff_terminationOfAccess', value.millisecondsSinceEpoch)
-        : prefs.remove('ff_terminationOfAccess');
-  }
-
-  int _durationOfAccess = 0;
-  int get durationOfAccess => _durationOfAccess;
-  set durationOfAccess(int value) {
-    _durationOfAccess = value;
-    prefs.setInt('ff_durationOfAccess', value);
-  }
-
   List<QuestionnaireStruct> _questionnaire = [];
   List<QuestionnaireStruct> get questionnaire => _questionnaire;
   set questionnaire(List<QuestionnaireStruct> value) {
@@ -295,12 +237,6 @@ class FFAppState extends ChangeNotifier {
   int get nnn1 => _nnn1;
   set nnn1(int value) {
     _nnn1 = value;
-  }
-
-  String _apiID = 'IUgyuftutfftu';
-  String get apiID => _apiID;
-  set apiID(String value) {
-    _apiID = value;
   }
 
   bool _codLimit = true;

@@ -26,17 +26,6 @@ class UsersRow extends SupabaseDataRow {
   String get displayName => getField<String>('display_name')!;
   set displayName(String value) => setField<String>('display_name', value);
 
-  DateTime? get terminationOfAccess =>
-      getField<DateTime>('terminationOfAccess');
-  set terminationOfAccess(DateTime? value) =>
-      setField<DateTime>('terminationOfAccess', value);
-
-  int? get status => getField<int>('status');
-  set status(int? value) => setField<int>('status', value);
-
-  int? get paid => getField<int>('paid');
-  set paid(int? value) => setField<int>('paid', value);
-
   int? get numberOfQuestions => getField<int>('numberOfQuestions');
   set numberOfQuestions(int? value) =>
       setField<int>('numberOfQuestions', value);

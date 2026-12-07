@@ -917,8 +917,6 @@ class _SignUpPageWidgetState extends State<SignUpPageWidget> {
                                   'email': currentUserEmail,
                                   'display_name':
                                       _model.nameTextController.text,
-                                  'status': 1,
-                                  'paid': 0,
                                 });
 
                                 context.pushNamedAuth(

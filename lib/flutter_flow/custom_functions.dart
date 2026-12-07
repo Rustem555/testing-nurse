@@ -29,14 +29,6 @@ String jsonpathtostring(String? json) {
   return json.toString();
 }
 
-int? price(double? inPrice) {
-  // the function returns a number without decimal places
-  if (inPrice == null) {
-    return null;
-  } else {
-    return inPrice.toInt();
-  }
-}
 
 String? randomEmail(
   String? xx,

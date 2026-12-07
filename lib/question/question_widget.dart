@@ -1,3 +1,4 @@
+import '/auth/supabase_auth/auth_util.dart';
 import '/backend/schema/structs/index.dart';
 import '/backend/supabase/supabase.dart';
 import '/components/false1_widget.dart';
@@ -1157,7 +1158,7 @@ class _QuestionWidgetState extends State<QuestionWidget> {
                                                 ],
                                               ),
                                             ),
-                                            if (FFAppState().admin)
+                                            if (isDemoAdmin)
                                               Padding(
                                                 padding: EdgeInsetsDirectional
                                                     .fromSTEB(

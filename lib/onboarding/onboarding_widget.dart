@@ -214,8 +214,6 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                           label: 'нажмите чтобы войти',
                           child: FFButtonWidget(
                             onPressed: () async {
-                              FFAppState().status = 2;
-                              FFAppState().quantityOfFreeTests = 0;
                               safeSetState(() {});
                               FFAppState().nnn1 = 0;
                               safeSetState(() {});

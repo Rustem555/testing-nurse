@@ -1,3 +1,4 @@
+import '/auth/base_auth_user_provider.dart';
 import '/backend/supabase/supabase.dart';
 import 'supabase_auth_manager.dart';
 
@@ -27,3 +28,6 @@ final jwtTokenStream = SupaFlow.client.auth.onAuthStateChange
       (authState) => _currentJwtToken = authState.session?.accessToken,
     )
     .asBroadcastStream();
+
+// Only operator-controlled app metadata grants the admin interface.
+bool get isDemoAdmin => loggedIn && SupaFlow.client.auth.currentUser?.appMetadata['role'] == 'admin';

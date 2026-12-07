@@ -144,15 +144,13 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                               ),
                         ),
                       ),
-                      if (currentUserEmail == rowGlobalRow?.adminEmail)
+                      if (isDemoAdmin)
                         InkWell(
                           splashColor: Colors.transparent,
                           focusColor: Colors.transparent,
                           hoverColor: Colors.transparent,
                           highlightColor: Colors.transparent,
                           onTap: () async {
-                            FFAppState().admin = true;
-                            safeSetState(() {});
 
                             context.pushNamed(AdminPanelWidget.routeName);
                           },

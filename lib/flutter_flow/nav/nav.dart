@@ -144,6 +144,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: CourseSelectionWidget.routeName,
           path: CourseSelectionWidget.routePath,
+          requireAuth: true,
           builder: (context, params) => CourseSelectionWidget(),
         ),
         FFRoute(
@@ -161,6 +162,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: QuestionWidget.routeName,
           path: QuestionWidget.routePath,
+          requireAuth: true,
           builder: (context, params) => QuestionWidget(
             tema: params.getParam(
               'tema',
@@ -176,6 +178,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: CourseSelection2Widget.routeName,
           path: CourseSelection2Widget.routePath,
+          requireAuth: true,
           builder: (context, params) => CourseSelection2Widget(),
         ),
         FFRoute(
@@ -187,6 +190,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: ChangePasswordWidget.routeName,
           path: ChangePasswordWidget.routePath,
+          requireAuth: true,
           builder: (context, params) => ChangePasswordWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),

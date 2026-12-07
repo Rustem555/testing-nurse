@@ -43,11 +43,7 @@ class _RedirectPageWidgetState extends State<RedirectPageWidget> {
           ..displayName = getJsonField(
             _model.data,
             r'''$.display_name''',
-          ).toString()
-          ..status = getJsonField(
-            _model.data,
-            r'''$.status''',
-          ),
+          ).toString(),
       );
       safeSetState(() {});
     });

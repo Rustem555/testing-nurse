@@ -20,25 +20,4 @@ class GlobalRow extends SupabaseDataRow {
   bool get condition => getField<bool>('condition')!;
   set condition(bool value) => setField<bool>('condition', value);
 
-  int get orderNumber => getField<int>('orderNumber')!;
-  set orderNumber(int value) => setField<int>('orderNumber', value);
-
-  double get price => getField<double>('price')!;
-  set price(double value) => setField<double>('price', value);
-
-  String? get promokod => getField<String>('promokod');
-  set promokod(String? value) => setField<String>('promokod', value);
-
-  int? get countPromo => getField<int>('countPromo');
-  set countPromo(int? value) => setField<int>('countPromo', value);
-
-  String? get adminEmail => getField<String>('adminEmail');
-  set adminEmail(String? value) => setField<String>('adminEmail', value);
-
-  int? get numberOfFreeTests => getField<int>('numberOfFreeTests');
-  set numberOfFreeTests(int? value) =>
-      setField<int>('numberOfFreeTests', value);
-
-  int? get durationOfAccess => getField<int>('durationOfAccess');
-  set durationOfAccess(int? value) => setField<int>('durationOfAccess', value);
 }
